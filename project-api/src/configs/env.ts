@@ -15,11 +15,12 @@ export const env = {
   refreshTtlDays: Number(process.env.REFRESH_TTL_DAYS || 7),
   appUrl: process.env.APP_URL || 'http://localhost:5173',
   corsOrigins: (process.env.CORS_ORIGINS || 'http://localhost:5173').split(',').map((origin) => origin.trim()),
+  // Tên biến theo quy ước Nodemailer + Gmail của các bài trước (MAIL_*, GOOGLE_API_PASSWORD = App Password)
   smtp: {
-    host: process.env.SMTP_HOST || 'smtp.gmail.com',
-    port: Number(process.env.SMTP_PORT || 587),
-    user: process.env.SMTP_USER || '',
-    pass: process.env.SMTP_PASS || '',
-    from: process.env.SMTP_FROM || 'Todoist Clone <no-reply@localhost>',
+    host: process.env.MAIL_HOST || 'smtp.gmail.com',
+    port: Number(process.env.MAIL_PORT || 587),
+    secure: process.env.MAIL_SECURE === 'true',
+    user: process.env.MAIL_AUTH_USER || '',
+    pass: (process.env.GOOGLE_API_PASSWORD || '').replace(/\s/g, ''),
   },
 };

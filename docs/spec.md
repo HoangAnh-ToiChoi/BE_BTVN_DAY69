@@ -16,7 +16,7 @@ Tài liệu này là nguồn duy nhất cho phạm vi bài. Làm theo thứ tự
 | Độ sâu sub-task | **3 tầng**: gốc → con → cháu | Tạo task con cho "cháu" thì bị lỗi `TASK_DEPTH_EXCEEDED`. |
 | Múi giờ | **Theo trình duyệt** | FE gửi header `X-Timezone` (vd `Asia/Ho_Chi_Minh`). Thiếu hoặc sai thì dùng `Asia/Ho_Chi_Minh`. |
 | Admin | Danh sách user, khoá/mở khoá, thống kê | Admin không xem task của user. |
-| Email | Gmail SMTP qua Nodemailer (App Password) | Biến `SMTP_*` giống SchoolarsGo. |
+| Email | Gmail qua Nodemailer (App Password) | Biến `MAIL_HOST/PORT/SECURE`, `MAIL_AUTH_USER`, `GOOGLE_API_PASSWORD` giống Day56–57. |
 | Deploy | **Không làm đợt này** | Đích của đợt này là chạy local hoàn chỉnh. |
 | Harness AI | `CLAUDE.md` + hook + skill trong `.claude/` | Dựa theo `SchoolarsGo-main`, thu gọn lại. |
 
@@ -205,7 +205,7 @@ Dùng `groupBy` và `_count` của Prisma, không đếm trong vòng lặp.
 
 | ID | Việc | Đầu ra | Cách đo |
 |---|---|---|---|
-| T1.1 | Khởi tạo `project-api`: TS strict, Express 5, Prisma 7 + adapter-mariadb, `.env.example` (DB_*, JWT_*, SMTP_*, APP_URL, ADMIN_URL), script `dev/build/typecheck/test/seed` | khung chạy được | `npm run typecheck` 0 lỗi; `GET /api/health` trả 200 `{ db: "up" }` khi MySQL bật |
+| T1.1 | Khởi tạo `project-api`: TS strict, Express 5, Prisma 7 + adapter-mariadb, `.env.example` (DB_*, JWT_*, MAIL_*, GOOGLE_API_PASSWORD, APP_URL), script `dev/build/typecheck/test/seed` | khung chạy được | `npm run typecheck` 0 lỗi; `GET /api/health` trả 200 `{ db: "up" }` khi MySQL bật |
 | T1.2 | Schema mục 4 + migration đầu | `prisma/schema.prisma`, `migrations/` | `npx prisma migrate dev` thành công; `SHOW CREATE TABLE Task` có `FOREIGN KEY (parentId) … ON DELETE CASCADE` |
 | T1.3 | Khung dùng chung: `AppError` + bảng mã lỗi, middleware response, error handler, `validate(zod)`, `auth`, `requireRole`, đọc `X-Timezone` | `src/middlewares`, `src/constants/errors.ts` | Test: thiếu token → 401; token user gọi route admin → 403; body sai → 400 kèm `VALIDATION_ERROR` |
 | T1.4 | Môi trường test: DB `todoist_test`, reset dữ liệu trước mỗi file test | `vitest.config.ts`, `tests/setup.ts` | `npm test` chạy được và cho kết quả giống nhau khi chạy 2 lần liên tiếp |

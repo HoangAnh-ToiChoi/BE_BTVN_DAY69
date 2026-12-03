@@ -27,7 +27,7 @@ Cần Node 20+ và MySQL 8 đang chạy ở cổng 3306.
 ```bash
 # 1. API
 cd project-api
-cp .env.example .env              # điền DB_USER, DB_PASS, JWT_ACCESS_SECRET (và SMTP nếu muốn gửi mail thật)
+cp .env.example .env              # điền DB_USER, DB_PASS, JWT_ACCESS_SECRET (và MAIL_AUTH_USER, GOOGLE_API_PASSWORD nếu muốn gửi mail thật)
 npm install                       # tự chạy prisma generate
 npx prisma migrate deploy         # tạo DB + bảng
 npm run seed                      # tạo 3 tài khoản test + dữ liệu mẫu
@@ -40,7 +40,7 @@ cd project-ui && cp .env.example .env && npm install && npm run dev      # http:
 cd project-admin && cp .env.example .env && npm install && npm run dev   # http://localhost:5174
 ```
 
-Chưa điền SMTP thì email xác thực và đặt lại mật khẩu **in link ra terminal của API**, bấm link đó là được.
+Chưa điền MAIL_AUTH_USER thì email xác thực và đặt lại mật khẩu **in link ra terminal của API**, bấm link đó là được.
 
 ## Ba quyết định kỹ thuật chính
 
