@@ -26,3 +26,11 @@ Mỗi lần đo một dòng: `Task | Lần | Kết quả | Lệnh | Ghi chú`. T
 | T3.4 | — | Ghi chú | — | Sửa câu đo trong spec: ca "chỉ-ngày 05/12 không hiện khi tz=UTC" sai logic, thay bằng ca "23h 04/12 giờ VN" |
 | T4.1–T4.2 | 1 | PASS | `npm test` 42/42 | User thường → 403; phân trang/tìm email; tự khóa → 400; khóa thì token cũ bị chặn ngay; stats khớp số biết trước |
 | T4.3 | 1 | PASS | `npm run seed` ×2 → 3 users · 4 projects · 17 tasks · depth max 3 | Không nhân đôi dữ liệu |
+| T5.1 | 1 | PASS | `npm run lint` 0 lỗi · `npm run build` OK | React 18 + Vite 8 + Tailwind 4 + React Query |
+| T5.2 | 1 | PASS | Trình duyệt: đăng ký flow@todo.local → link xác thực (in ở log API) → xác thực → quên mật khẩu → đặt lại → đăng nhập mật khẩu mới | StrictMode không làm token xác thực bị dùng 2 lần (chặn bằng useRef) |
+| T5.3 | 1 | FAIL | Tạo project "Học tập" bằng phím Enter | Lỗi cách thao tác test: focus đang ở nút màu nên Enter không submit |
+| T5.3 | 2 | PASS | Bấm nút "Thêm" → F5 → "Học tập" vẫn ở sidebar | |
+| T5.4 | 1 | PASS | Tạo Đồ án → Viết API → Route đăng nhập; tầng 3 không có nút "thêm con"; xóa gốc hỏi "kèm 2 task con", xong cả nhánh mất | |
+| T5.5 | 1 | PASS | user@todo.local: Today 4 (3 chưa xong), Overdue 4, Upcoming 11 / 7 nhóm, search "route" 2 — khớp API | Trình duyệt gửi X-Timezone=Asia/Bangkok (UTC+7) |
+| T5.6 | 1 | FAIL | Tắt API rồi mở /overdue | Bị đá về /login: AuthProvider xóa token khi /auth/me lỗi mạng |
+| T5.6 | 2 | PASS | Tắt API → trang hiện lỗi + nút Thử lại, vẫn giữ phiên; bật API, bấm Thử lại ra dữ liệu; 360px scrollWidth = 360 | Chỉ xóa phiên khi BE trả lỗi; mất mạng dùng user đã lưu (cùng hướng) |
