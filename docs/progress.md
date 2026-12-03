@@ -22,3 +22,5 @@ Mỗi lần đo một dòng: `Task | Lần | Kết quả | Lệnh | Ghi chú`. T
 | T1.4 | 1 | PASS | `npm test` chạy 2 lần liên tiếp, đều 8/8 | DB test `todoist_day69_test`, xóa users trước mỗi file |
 | T2.1–T2.4 | 1 | PASS | `npm run typecheck` · `npm test` 18/18 | Đăng ký, xác thực, resend, login/refresh xoay vòng/logout, quên + đặt lại mật khẩu |
 | T2.5 | — | CHỜ | — | Cần sếp điền `SMTP_USER`, `SMTP_PASS` (Gmail App Password) vào `project-api/.env` rồi đăng ký thử. Chưa có thì mail in ra terminal |
+| T3.1–T3.5 | 1 | PASS | `npm run typecheck` · `npm test` 37/37 | Project CRUD + 404 khi không phải chủ; task + sub-task 3 tầng, tick độc lập, cascade (đếm DB = 0); 3 view với giờ giả 00:30 05/12 VN; search |
+| T3.4 | — | Ghi chú | — | Sửa câu đo trong spec: ca "chỉ-ngày 05/12 không hiện khi tz=UTC" sai logic, thay bằng ca "23h 04/12 giờ VN" |
