@@ -8,7 +8,7 @@ Mỗi lần đo một dòng: `Task | Lần | Kết quả | Lệnh | Ghi chú`. T
 
 ## Chờ sếp
 
-- **T2.5 gửi Gmail thật:** cần điền `SMTP_USER`, `SMTP_PASS` (Gmail App Password) vào `project-api/.env`, rồi đăng ký thử bằng email thật. Code gửi mail đã có, khi chưa cấu hình thì link in ra terminal API.
+- **T2.5 gửi Gmail thật:** code đã đọc đúng tên biến của sếp và Gmail đã chấp nhận đăng nhập. Còn chờ sếp sửa `MAIL_HOST=stmp.gmail.com` thành `smtp.gmail.com` trong `project-api/.env` để gửi thử.
 
 ## Nhật ký đo
 
@@ -44,3 +44,5 @@ Mỗi lần đo một dòng: `Task | Lần | Kết quả | Lệnh | Ghi chú`. T
 | T6.3 | 1 | PASS | So 6 thẻ số với `/admin/stats` → khớp; priority 4,5,2,6 = 17 task | |
 | T7.1 | 1 | PASS | DB trống mới: `prisma migrate deploy` + `npm run seed` → đăng nhập được 3 tài khoản test | README gốc + 3 project: chạy local, biến môi trường, tài khoản, cascade, múi giờ, MySQL |
 | T7.2 | 1 | PASS | hook 6/6 · API typecheck + 42/42 test · UI lint+build · admin lint+build · quét quy ước 83 file: 0 vấn đề | Sửa README: collation thực tế là utf8mb4_unicode_ci |
+| T2.5 | 1 | FAIL | `transporter.verify()` | Code đọc `SMTP_*` nhưng .env của sếp dùng `MAIL_*` + `GOOGLE_API_PASSWORD` (quy ước Day56–57); thêm lỗi chính tả `MAIL_HOST=stmp.gmail.com` |
+| T2.5 | 2 | PASS (đăng nhập) | đổi code sang tên biến của sếp · `verify()` với host đúng → Gmail chấp nhận | Chưa gửi mail thật: chờ sếp sửa host trong .env (hook không cho AI sửa .env) |

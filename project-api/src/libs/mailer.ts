@@ -13,10 +13,13 @@ const transporter = useRealSmtp
   ? nodemailer.createTransport({
       host: env.smtp.host,
       port: env.smtp.port,
-      secure: env.smtp.port === 465,
+      secure: env.smtp.secure,
       auth: { user: env.smtp.user, pass: env.smtp.pass },
     })
   : null;
+
+// Gmail chỉ cho gửi dưới tên chính tài khoản đăng nhập SMTP
+const FROM = `"Tasko" <${env.smtp.user}>`;
 
 export async function sendMail(mail: Mail) {
   if (!transporter) {
@@ -25,7 +28,7 @@ export async function sendMail(mail: Mail) {
     if (!env.isTest) process.stdout.write(`[mail] ${mail.to} | ${mail.subject}\n${mail.html.match(/href="([^"]+)"/)?.[1] ?? ''}\n`);
     return;
   }
-  await transporter.sendMail({ from: env.smtp.from, ...mail });
+  await transporter.sendMail({ from: FROM, ...mail });
 }
 
 function layout(title: string, body: string, link: string, action: string) {
