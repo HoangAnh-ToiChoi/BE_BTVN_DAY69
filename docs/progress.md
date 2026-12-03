@@ -34,3 +34,7 @@ Mỗi lần đo một dòng: `Task | Lần | Kết quả | Lệnh | Ghi chú`. T
 | T5.5 | 1 | PASS | user@todo.local: Today 4 (3 chưa xong), Overdue 4, Upcoming 11 / 7 nhóm, search "route" 2 — khớp API | Trình duyệt gửi X-Timezone=Asia/Bangkok (UTC+7) |
 | T5.6 | 1 | FAIL | Tắt API rồi mở /overdue | Bị đá về /login: AuthProvider xóa token khi /auth/me lỗi mạng |
 | T5.6 | 2 | PASS | Tắt API → trang hiện lỗi + nút Thử lại, vẫn giữ phiên; bật API, bấm Thử lại ra dữ liệu; 360px scrollWidth = 360 | Chỉ xóa phiên khi BE trả lỗi; mất mạng dùng user đã lưu (cùng hướng) |
+| T6.1 | 1 | FAIL | `npm run lint` | 1 warning react-refresh: `NotAdminError` nằm chung file với component |
+| T6.1 | 2 | PASS | lint 0 · build OK · trình duyệt: user@todo.local bị từ chối "không có quyền quản trị", admin@todo.local vào /stats | Tách `NotAdminError` ra file riêng (cùng hướng) |
+| T6.2 | 1 | PASS | Khóa user@todo.local → tab project-ui của Lan bị đá về /login?reason=locked; mở khóa lại; tìm "minh" ra 1 user; dòng admin không có nút Khóa | |
+| T6.3 | 1 | PASS | So 6 thẻ số với `/admin/stats` → khớp; priority 4,5,2,6 = 17 task | |
