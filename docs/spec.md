@@ -227,7 +227,7 @@ Dùng `groupBy` và `_count` của Prisma, không đếm trong vòng lặp.
 | T3.1 | Project CRUD | Màu không đúng `#RRGGBB` → 400; user B sửa project của A → 404; xoá project → các task trong đó cũng mất |
 | T3.2 | Task CRUD + complete | priority ngoài 1–4 → 400; tạo task vào project của người khác → 404; complete thì `completedAt` có giá trị, bỏ complete thì `completedAt` về null |
 | T3.3 | Sub-task 3 tầng + cây + cascade | Tạo cháu → 201 `depth=3`; tạo con của cháu → 400 `TASK_DEPTH_EXCEEDED`; complete cha thì con vẫn `false` và ngược lại; xoá gốc thì cả 3 tầng mất (đếm DB = 0); `GET /projects/:id/tasks` trả cây lồng nhau đúng 3 cấp |
-| T3.4 | Today / Upcoming / Overdue theo múi giờ | Cố định "bây giờ" = `2026-12-04T17:30Z` (tức 00:30 ngày 05/12 giờ VN). Task có deadline 05/12 (chỉ ngày): xuất hiện ở Today khi `tz=Asia/Ho_Chi_Minh` và **không** xuất hiện khi `tz=UTC`. Task có deadline 04/12 lúc 23:00 giờ VN, chưa xong → nằm trong Overdue. Upcoming luôn trả 7 nhóm |
+| T3.4 | Today / Upcoming / Overdue theo múi giờ | Cố định "bây giờ" = `2026-12-04T17:30Z` (tức 00:30 ngày 05/12 giờ VN). Task có deadline 05/12 (chỉ ngày) nằm trong Today khi `tz=Asia/Ho_Chi_Minh` và chưa bị tính quá hạn. Task có deadline 04/12 lúc 23:00 giờ VN, chưa xong: với tz VN thì nằm trong Overdue, không nằm trong Today; với `tz=UTC` thì nằm trong Today (vì UTC vẫn là ngày 04/12). Upcoming luôn trả 7 nhóm |
 | T3.5 | Search | Gõ "đồ án" ra task "Làm ĐỒ ÁN"; không bao giờ ra task của user khác; `q` rỗng → 400 |
 
 ### Giai đoạn 4 — Admin API + seed
