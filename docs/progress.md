@@ -20,3 +20,5 @@ Mỗi lần đo một dòng: `Task | Lần | Kết quả | Lệnh | Ghi chú`. T
 | T1.3 | 1 | FAIL | `npm test` | Pool MySQL lỗi: `prisma.ts` đọc DB_* trước khi dotenv nạp `.env` |
 | T1.3 | 2 | PASS | `npm test` 8/8 | Nạp `dotenv/config` trong `configs/db.ts` (cùng hướng) |
 | T1.4 | 1 | PASS | `npm test` chạy 2 lần liên tiếp, đều 8/8 | DB test `todoist_day69_test`, xóa users trước mỗi file |
+| T2.1–T2.4 | 1 | PASS | `npm run typecheck` · `npm test` 18/18 | Đăng ký, xác thực, resend, login/refresh xoay vòng/logout, quên + đặt lại mật khẩu |
+| T2.5 | — | CHỜ | — | Cần sếp điền `SMTP_USER`, `SMTP_PASS` (Gmail App Password) vào `project-api/.env` rồi đăng ký thử. Chưa có thì mail in ra terminal |
