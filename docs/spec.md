@@ -16,7 +16,7 @@ Tài liệu này là nguồn duy nhất cho phạm vi bài. Làm theo thứ tự
 | Độ sâu sub-task | **3 tầng**: gốc → con → cháu | Tạo task con cho "cháu" thì bị lỗi `TASK_DEPTH_EXCEEDED`. |
 | Múi giờ | **Theo trình duyệt** | FE gửi header `X-Timezone` (vd `Asia/Ho_Chi_Minh`). Thiếu hoặc sai thì dùng `Asia/Ho_Chi_Minh`. |
 | Admin | Danh sách user, khoá/mở khoá, thống kê | Admin không xem task của user. |
-| Email | Gmail qua Nodemailer (App Password) | Biến `MAIL_HOST/PORT/SECURE`, `MAIL_AUTH_USER`, `GOOGLE_API_PASSWORD` giống Day56–57. |
+| Email | Gmail qua Nodemailer (App Password) | Nodemailer `service: "gmail"`, biến `MAIL_AUTH_USER`, `GOOGLE_API_PASSWORD` giống Day56–57. |
 | Deploy | **Không làm đợt này** | Đích của đợt này là chạy local hoàn chỉnh. |
 | Harness AI | `CLAUDE.md` + hook + skill trong `.claude/` | Dựa theo `SchoolarsGo-main`, thu gọn lại. |
 

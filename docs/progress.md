@@ -8,7 +8,7 @@ Mỗi lần đo một dòng: `Task | Lần | Kết quả | Lệnh | Ghi chú`. T
 
 ## Chờ sếp
 
-- **T2.5 gửi Gmail thật:** code đã đọc đúng tên biến của sếp và Gmail đã chấp nhận đăng nhập. Còn chờ sếp sửa `MAIL_HOST=stmp.gmail.com` thành `smtp.gmail.com` trong `project-api/.env` để gửi thử.
+- **T2.5 gửi Gmail thật:** đã gửi mail xác thực tới Gmail của sếp (API trả 201, không lỗi). Chờ sếp xác nhận nhận được mail và bấm link mở đúng trang verifyEmail.
 
 ## Nhật ký đo
 
@@ -46,3 +46,4 @@ Mỗi lần đo một dòng: `Task | Lần | Kết quả | Lệnh | Ghi chú`. T
 | T7.2 | 1 | PASS | hook 6/6 · API typecheck + 42/42 test · UI lint+build · admin lint+build · quét quy ước 83 file: 0 vấn đề | Sửa README: collation thực tế là utf8mb4_unicode_ci |
 | T2.5 | 1 | FAIL | `transporter.verify()` | Code đọc `SMTP_*` nhưng .env của sếp dùng `MAIL_*` + `GOOGLE_API_PASSWORD` (quy ước Day56–57); thêm lỗi chính tả `MAIL_HOST=stmp.gmail.com` |
 | T2.5 | 2 | PASS (đăng nhập) | đổi code sang tên biến của sếp · `verify()` với host đúng → Gmail chấp nhận | Chưa gửi mail thật: chờ sếp sửa host trong .env (hook không cho AI sửa .env) |
+| T2.5 | 3 | PASS (gửi) | Đổi transporter sang `service: "gmail"` theo cấu hình của sếp · `verify()` OK · đăng ký bằng Gmail thật → 201, không in `[mail]` ra terminal | Cùng hướng lần 2 (Nodemailer + Gmail), chỉ bỏ host/port theo yêu cầu sếp. Chờ sếp xác nhận đã nhận mail |
