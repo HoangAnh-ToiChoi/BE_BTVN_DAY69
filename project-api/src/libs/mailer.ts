@@ -4,22 +4,16 @@ import { env } from '../configs/env.js';
 
 type Mail = { to: string; subject: string; html: string };
 
-// Hộp thư giả: khi test hoặc chưa cấu hình SMTP, mail được giữ ở đây thay vì gửi thật.
+// Hộp thư giả: khi test hoặc chưa điền tài khoản Gmail, mail được giữ ở đây thay vì gửi thật.
 export const outbox: Mail[] = [];
 
-const useRealSmtp = !env.isTest && Boolean(env.smtp.user);
+const useRealMail = !env.isTest && Boolean(env.mail.user);
 
-const transporter = useRealSmtp
-  ? nodemailer.createTransport({
-      host: env.smtp.host,
-      port: env.smtp.port,
-      secure: env.smtp.secure,
-      auth: { user: env.smtp.user, pass: env.smtp.pass },
-    })
-  : null;
+// service: 'gmail' để Nodemailer tự biết máy chủ Gmail, không phải khai host/port
+const transporter = useRealMail ? nodemailer.createTransport({ service: 'gmail', auth: { user: env.mail.user, pass: env.mail.pass } }) : null;
 
-// Gmail chỉ cho gửi dưới tên chính tài khoản đăng nhập SMTP
-const FROM = `"Tasko" <${env.smtp.user}>`;
+// Gmail chỉ cho gửi dưới tên chính tài khoản đăng nhập
+const FROM = `"Tasko" <${env.mail.user}>`;
 
 export async function sendMail(mail: Mail) {
   if (!transporter) {

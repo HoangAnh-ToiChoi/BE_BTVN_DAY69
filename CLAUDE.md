@@ -68,7 +68,7 @@ Skill: `/be-express-prisma` (cách viết backend) · `/new-endpoint` (thêm API
 - Lỗi: `throw new AppError(ERRORS.X)` với `ERRORS` trong `src/constants/errors.ts` (`{ status, code, message }`). Error handler chung trả `{ success: false, error: { code, message } }`. Thành công trả `res.success(data, status?)` → `{ success: true, data }`.
 - **Quyền sở hữu:** mọi query project/task có `userId: req.user.id` trong `where`. Không thấy → 404, không trả 403.
 - Ngày giờ: DB lưu UTC. Múi giờ người dùng lấy ở `req.tz` (header `X-Timezone`, mặc định `Asia/Ho_Chi_Minh`). Tính khoảng ngày bằng `src/utils/dateRange.ts`.
-- Email: Nodemailer + Gmail, biến `MAIL_HOST` `MAIL_PORT` `MAIL_SECURE` `MAIL_AUTH_USER` `GOOGLE_API_PASSWORD` (quy ước các bài trước của sếp, không đổi sang tên khác).
+- Email: Nodemailer `createTransport({ service: 'gmail', auth })`, chỉ dùng 2 biến `MAIL_AUTH_USER` + `GOOGLE_API_PASSWORD` (quy ước các bài trước của sếp; không khai host/port SMTP, không đổi tên biến).
 - Test: `tests/*.test.ts`, chạy trên DB `todoist_test` (xóa sạch dữ liệu trước mỗi file). Mail trong test dùng transport giả.
 - Không `SELECT *` thừa: dùng `select` khi trả dữ liệu cho client. Không query trong vòng lặp; đếm/gộp bằng `groupBy`/`_count`.
 
