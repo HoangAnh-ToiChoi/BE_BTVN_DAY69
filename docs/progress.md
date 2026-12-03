@@ -15,3 +15,8 @@ Mỗi lần đo một dòng: `Task | Lần | Kết quả | Lệnh | Ghi chú`. T
 | T0.3 | 1 | PASS | kiểm tra frontmatter 3 SKILL.md | be-express-prisma, new-endpoint, verify |
 | T0.4 | 1 | FAIL | `node --test .claude/hooks/tests/` · giả lập guardFiles | Node 24 không nhận thư mục làm đối số test; JSON giả lập bị shell ăn dấu `\` |
 | T0.4 | 2 | PASS | `node --test .claude/hooks/tests/*.test.mjs` 6/6 · giả lập sửa `project-api/.env` → deny · `rm -rf` → deny | Cùng hướng, sửa lệnh test và cách tạo JSON giả lập |
+| T1.1 | 1 | PASS | `npm run typecheck` 0 lỗi · test `GET /api/health` → 200 `{db:"up"}` | Bật server thật bằng tay bị chặn quyền tắt process, đo qua supertest |
+| T1.2 | 1 | PASS | `npx prisma migrate dev --name init` · `SHOW CREATE TABLE tasks` | `tasks_parentId_fkey … ON DELETE CASCADE` |
+| T1.3 | 1 | FAIL | `npm test` | Pool MySQL lỗi: `prisma.ts` đọc DB_* trước khi dotenv nạp `.env` |
+| T1.3 | 2 | PASS | `npm test` 8/8 | Nạp `dotenv/config` trong `configs/db.ts` (cùng hướng) |
+| T1.4 | 1 | PASS | `npm test` chạy 2 lần liên tiếp, đều 8/8 | DB test `todoist_day69_test`, xóa users trước mỗi file |
