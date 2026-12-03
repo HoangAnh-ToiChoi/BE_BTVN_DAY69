@@ -6,6 +6,10 @@ Mỗi lần đo một dòng: `Task | Lần | Kết quả | Lệnh | Ghi chú`. T
 
 (chưa có)
 
+## Chờ sếp
+
+- **T2.5 gửi Gmail thật:** cần điền `SMTP_USER`, `SMTP_PASS` (Gmail App Password) vào `project-api/.env`, rồi đăng ký thử bằng email thật. Code gửi mail đã có, khi chưa cấu hình thì link in ra terminal API.
+
 ## Nhật ký đo
 
 | Task | Lần | Kết quả | Lệnh | Ghi chú |
@@ -38,3 +42,5 @@ Mỗi lần đo một dòng: `Task | Lần | Kết quả | Lệnh | Ghi chú`. T
 | T6.1 | 2 | PASS | lint 0 · build OK · trình duyệt: user@todo.local bị từ chối "không có quyền quản trị", admin@todo.local vào /stats | Tách `NotAdminError` ra file riêng (cùng hướng) |
 | T6.2 | 1 | PASS | Khóa user@todo.local → tab project-ui của Lan bị đá về /login?reason=locked; mở khóa lại; tìm "minh" ra 1 user; dòng admin không có nút Khóa | |
 | T6.3 | 1 | PASS | So 6 thẻ số với `/admin/stats` → khớp; priority 4,5,2,6 = 17 task | |
+| T7.1 | 1 | PASS | DB trống mới: `prisma migrate deploy` + `npm run seed` → đăng nhập được 3 tài khoản test | README gốc + 3 project: chạy local, biến môi trường, tài khoản, cascade, múi giờ, MySQL |
+| T7.2 | 1 | PASS | hook 6/6 · API typecheck + 42/42 test · UI lint+build · admin lint+build · quét quy ước 83 file: 0 vấn đề | Sửa README: collation thực tế là utf8mb4_unicode_ci |
