@@ -1,28 +1,33 @@
-import nodemailer from 'nodemailer';
-
 import { env } from '../configs/env.js';
 
 type Mail = { to: string; subject: string; html: string };
 
-// Hộp thư giả: khi test hoặc chưa điền tài khoản Gmail, mail được giữ ở đây thay vì gửi thật.
+// Hộp thư giả: khi test hoặc chưa điền khóa Brevo, mail được giữ ở đây thay vì gửi thật.
 export const outbox: Mail[] = [];
 
-const useRealMail = !env.isTest && Boolean(env.mail.user);
+const useRealMail = !env.isTest && Boolean(env.mail.apiKey && env.mail.senderEmail);
 
-// service: 'gmail' để Nodemailer tự biết máy chủ Gmail, không phải khai host/port
-const transporter = useRealMail ? nodemailer.createTransport({ service: 'gmail', auth: { user: env.mail.user, pass: env.mail.pass } }) : null;
-
-// Gmail chỉ cho gửi dưới tên chính tài khoản đăng nhập
-const FROM = `"Tasko" <${env.mail.user}>`;
-
+// Gửi qua HTTPS API của Brevo (không dùng SMTP vì nhiều máy chủ deploy chặn cổng SMTP)
 export async function sendMail(mail: Mail) {
-  if (!transporter) {
+  if (!useRealMail) {
     outbox.push(mail);
-    // Dev chưa có SMTP: in link ra terminal để vẫn bấm xác thực được
+    // Dev chưa có khóa: in link ra terminal để vẫn bấm xác thực được
     if (!env.isTest) process.stdout.write(`[mail] ${mail.to} | ${mail.subject}\n${mail.html.match(/href="([^"]+)"/)?.[1] ?? ''}\n`);
     return;
   }
-  await transporter.sendMail({ from: FROM, ...mail });
+
+  const response = await fetch(env.mail.apiUrl, {
+    method: 'POST',
+    headers: { accept: 'application/json', 'content-type': 'application/json', 'api-key': env.mail.apiKey },
+    body: JSON.stringify({
+      sender: { name: env.mail.senderName, email: env.mail.senderEmail },
+      to: [{ email: mail.to }],
+      subject: mail.subject,
+      htmlContent: mail.html,
+    }),
+    signal: AbortSignal.timeout(10_000),
+  });
+  if (!response.ok) throw new Error(`Brevo gửi mail lỗi ${response.status}: ${await response.text()}`);
 }
 
 function layout(title: string, body: string, link: string, action: string) {

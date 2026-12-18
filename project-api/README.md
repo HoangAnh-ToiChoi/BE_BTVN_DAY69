@@ -8,7 +8,7 @@ REST API cho Tasko (clone Todoist): Express 5 + TypeScript (chạy bằng `tsx`)
 ## Chạy
 
 ```bash
-cp .env.example .env        # DB_*, JWT_ACCESS_SECRET bắt buộc; MAIL_* tùy chọn
+cp .env.example .env        # DB_*, JWT_ACCESS_SECRET bắt buộc; BREVO_* tùy chọn
 npm install
 npx prisma migrate deploy   # hoặc: npm run db:migrate khi đang phát triển schema
 npm run seed
@@ -30,7 +30,7 @@ npm run dev
 | `DB_NAME_TEST` | DB dùng khi chạy test |
 | `JWT_ACCESS_SECRET` | Khóa ký access token (≥ 32 byte ngẫu nhiên) |
 | `JWT_ACCESS_TTL` · `REFRESH_TTL_DAYS` | Hạn access token (mặc định 15m) và refresh token (7 ngày) |
-| `MAIL_AUTH_USER` `GOOGLE_API_PASSWORD` | Gửi mail bằng Nodemailer `service: "gmail"` (không cần khai host/port); `GOOGLE_API_PASSWORD` là App Password. Để trống `MAIL_AUTH_USER` thì mail in link ra terminal |
+| `BREVO_API_KEY` `BREVO_SENDER_EMAIL` `BREVO_SENDER_NAME` `BREVO_API_URL` | Gửi mail qua Brevo HTTPS API. Người gửi phải được xác minh trong Brevo. Để trống `BREVO_API_KEY` thì mail in link ra terminal |
 | `APP_URL` | Địa chỉ project-ui, dùng để ghép link trong email |
 | `CORS_ORIGINS` | Origin FE được phép gọi, cách nhau dấu phẩy |
 

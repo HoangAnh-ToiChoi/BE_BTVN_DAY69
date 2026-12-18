@@ -17,6 +17,8 @@ export function fileDecision(relPath, { exists }) {
 const BASH_RULES = [
   { pattern: /git\s+push\b[^\n]*\s(--force(-with-lease)?|-f)\b/, reason: 'Cấm force-push (CLAUDE.md mục 1).' },
   { pattern: /\brm\s+-[a-zA-Z]*(rf|fr)[a-zA-Z]*\b/, reason: 'Cấm rm -rf. Xóa từng file cụ thể hoặc dùng git stash.' },
+  // PowerShell: -Recurse đi cùng -Force (viết tắt, đảo thứ tự vẫn bắt)
+  { pattern: /(^|[;|&{]\s*)(Remove-Item|ri|rm|rmdir|rd|del)\b(?=[^\n;|]*\s-r[a-z]*\b)(?=[^\n;|]*\s-fo[a-z]*\b)/i, reason: 'Cấm Remove-Item -Recurse -Force. Xóa từng file cụ thể hoặc dùng git stash.' },
   { pattern: /prisma\s+migrate\s+reset\b/, reason: 'Cấm prisma migrate reset: xóa sạch dữ liệu DB. Hỏi người dùng trước.' },
 ];
 

@@ -3,6 +3,8 @@ name: be-express-prisma
 description: Viết backend production-grade bằng ExpressJS + TypeScript + Prisma 7 + MySQL/PostgreSQL. Dùng khi xây API, thiết kế schema, viết service/middleware, xử lý auth, quyền sở hữu dữ liệu, ngày giờ/múi giờ, aggregation query, hoặc viết test API. Tạo code rõ ràng, an toàn, có test, tránh lối viết "CRUD cho xong".
 ---
 
+**Database:** đề bài gợi ý PostgreSQL. Dự án này **chủ động chọn MySQL 8** (quyết định của người làm, không phải nhầm đề). Dự án khác dùng PostgreSQL thì đổi adapter sang `PrismaPg`, các nguyên tắc dưới đây giữ nguyên.
+
 Skill này hướng dẫn viết backend chắc chắn, dễ đọc, dễ chấm: mỗi dòng code có lý do, mọi quy tắc nghiệp vụ có test chứng minh. Người dùng đưa yêu cầu backend: một endpoint, một module, một schema, hoặc cả API.
 
 ## Backend Thinking
@@ -15,6 +17,60 @@ Trước khi viết code, trả lời đủ các câu sau:
 - **Đo bằng gì?** Test nào chứng minh nó đúng. Viết test trước khi viết service.
 
 **QUAN TRỌNG:** Chọn cách đơn giản nhất đáp ứng đủ bất biến. Backend tốt không nhiều lớp, mà là ít bất ngờ.
+
+## Cấu trúc thư mục
+
+```
+project-api/
+├── prisma.config.ts      # datasource.url nằm ở đây
+├── prisma/               # schema.prisma, migrations/, seed.ts
+├── generated/            # Prisma Client sinh ra, không commit
+├── src/
+│   ├── app.ts, server.ts
+│   ├── configs/ constants/ libs/ middlewares/ types/ utils/
+│   └── routes/ → controllers/ → services/ , validations/
+└── tests/                # vitest + supertest, DB test riêng
+```
+
+## Mẫu code route → controller → service
+
+```ts
+// validations/project.validation.ts
+export const idParam = z.object({ id: z.string().trim().min(1).max(40) });
+export const createProjectSchema = z.object({
+  name: z.string().trim().min(1).max(100),
+  color: z.string().trim().regex(/^#[0-9a-fA-F]{6}$/),
+});
+export type CreateProjectInput = z.infer<typeof createProjectSchema>;
+
+// routes/project.route.ts
+projectRouter.use(auth);
+projectRouter.post('/', validate(createProjectSchema), c.create);
+projectRouter.delete('/:id', validate(idParam, 'params'), c.remove);
+
+// controllers/project.controller.ts (trong class, không try/catch)
+async create(req: Request, res: Response) {
+  return res.success(await projectService.create(req.user!.id, req.valid.body as CreateProjectInput), 201);
+}
+
+// services/project.service.ts (trong class)
+async create(userId: string, input: CreateProjectInput) {
+  return prisma.project.create({ data: { ...input, userId }, select: PROJECT_SELECT });
+}
+
+async findOwned(userId: string, id: string) {
+  const project = await prisma.project.findFirst({ where: { id, userId }, select: PROJECT_SELECT });
+  if (!project) throw new AppError(ERRORS.PROJECT_NOT_FOUND); // 404, không 403
+  return project;
+}
+```
+
+## Lỗi hay gặp với Prisma 7 + MySQL
+
+- Kết nối lỗi dù `.env` đúng: biến `DB_*` bị đọc trước khi dotenv nạp. Đặt `import 'dotenv/config'` ngay trong file cấu hình DB.
+- MySQL 8 từ chối đăng nhập (`caching_sha2_password`): thêm `allowPublicKeyRetrieval: true` cho adapter.
+- Quan hệ tự trỏ báo vòng tham chiếu: đặt `onUpdate: NoAction`.
+- `npm i prisma` không kèm số phiên bản sẽ kéo bản 8 RC (tính đến 12/2026). Luôn ghi `prisma@7`.
 
 ## Guidelines
 

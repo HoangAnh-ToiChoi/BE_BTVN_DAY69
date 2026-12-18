@@ -8,7 +8,7 @@ Tài liệu này là nguồn duy nhất cho phạm vi bài. Làm theo thứ tự
 
 | Chủ đề | Chốt | Ghi chú |
 |---|---|---|
-| Database | **MySQL 8, cổng 3306, chạy ở máy** | Đề gợi ý PostgreSQL. Sếp chọn MySQL như các bài trước, ghi lý do vào README. |
+| Database | **MySQL 8, cổng 3306, chạy ở máy** | Đề gợi ý PostgreSQL. **Chủ động** chọn MySQL như các bài trước, ghi lý do vào README. |
 | ORM | Prisma 7 + `@prisma/adapter-mariadb` | Giống `BE_BTVN_DAY68`. Dùng `prisma.config.ts` và biến `DB_HOST/DB_PORT/DB_NAME/DB_USER/DB_PASS`. |
 | Backend | Express 5 + TypeScript (chạy bằng `tsx`) | Validate bằng zod, test bằng vitest + supertest. |
 | Frontend (ui + admin) | React 18 + Vite + **JavaScript**, Tailwind 4, axios, react-router | Giống `FE_BTVN_DAY68`. |
@@ -16,7 +16,7 @@ Tài liệu này là nguồn duy nhất cho phạm vi bài. Làm theo thứ tự
 | Độ sâu sub-task | **3 tầng**: gốc → con → cháu | Tạo task con cho "cháu" thì bị lỗi `TASK_DEPTH_EXCEEDED`. |
 | Múi giờ | **Theo trình duyệt** | FE gửi header `X-Timezone` (vd `Asia/Ho_Chi_Minh`). Thiếu hoặc sai thì dùng `Asia/Ho_Chi_Minh`. |
 | Admin | Danh sách user, khoá/mở khoá, thống kê | Admin không xem task của user. |
-| Email | Gmail qua Nodemailer (App Password) | Nodemailer `service: "gmail"`, biến `MAIL_AUTH_USER`, `GOOGLE_API_PASSWORD` giống Day56–57. |
+| Email | Brevo HTTPS API | Đổi từ Gmail SMTP ngày 18/12/2026 để deploy không bị chặn cổng SMTP. Biến `BREVO_*`, người gửi "Day69". |
 | Deploy | **Không làm đợt này** | Đích của đợt này là chạy local hoàn chỉnh. |
 | Harness AI | `CLAUDE.md` + hook + skill trong `.claude/` | Dựa theo `SchoolarsGo-main`, thu gọn lại. |
 
@@ -218,7 +218,7 @@ Dùng `groupBy` và `_count` của Prisma, không đếm trong vòng lặp.
 | T2.2 | Xác thực email + gửi lại mail | Token đúng → `isVerified=true`; dùng lại token → 400; token hết hạn → 400 |
 | T2.3 | Đăng nhập / refresh / đăng xuất / `me` | Sai mật khẩu → 401; chưa xác thực → 403 `EMAIL_NOT_VERIFIED`; bị khoá → 403 `ACCOUNT_LOCKED`; refresh sau khi đã logout → 401 |
 | T2.4 | Quên / đặt lại mật khẩu | Email lạ → vẫn 200 và không gửi mail; reset xong thì đăng nhập được bằng mật khẩu mới, refresh token cũ → 401 |
-| T2.5 | Gửi mail thật qua Gmail | Đăng ký bằng email thật của sếp, mail tới hộp thư trong 1 phút, bấm link mở đúng trang `project-ui/verifyEmail` |
+| T2.5 | Gửi mail thật qua Brevo | Đăng ký bằng email thật của sếp, mail tới hộp thư trong 1 phút, bấm link mở đúng trang `project-ui/verifyEmail` |
 
 ### Giai đoạn 3 — Project, Task, View, Search
 
@@ -272,7 +272,7 @@ Dùng `groupBy` và `_count` của Prisma, không đếm trong vòng lặp.
 □ project-api: npm run typecheck · npm test đều xanh; số test ≥ 40
 □ project-ui, project-admin: npm run lint · npm run build 0 lỗi
 □ Tạo DB mới hoàn toàn: migrate + seed → đăng nhập được bằng 2 tài khoản test
-□ Luồng auth chạy với Gmail thật (đăng ký, xác thực, quên mật khẩu)
+□ Luồng auth chạy với mail thật (Brevo) (đăng ký, xác thực, quên mật khẩu)
 □ Sub-task 3 tầng, tick độc lập, xoá cha thì cascade (có test chứng minh)
 □ Today / Upcoming / Overdue đúng theo X-Timezone (có test lúc 00:30 giờ VN)
 □ User A không thấy và không sửa được dữ liệu của user B (có test)

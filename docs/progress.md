@@ -8,7 +8,7 @@ Mỗi lần đo một dòng: `Task | Lần | Kết quả | Lệnh | Ghi chú`. T
 
 ## Chờ sếp
 
-- **T2.5 gửi Gmail thật:** đã gửi mail xác thực tới Gmail của sếp (API trả 201, không lỗi). Chờ sếp xác nhận nhận được mail và bấm link mở đúng trang verifyEmail.
+- **T2.5 gửi mail thật qua Brevo:** chờ sếp chép biến `BREVO_*` vào `project-api/.env`, đăng ký thử và xác nhận nhận được mail.
 
 ## Nhật ký đo
 
@@ -48,3 +48,4 @@ Mỗi lần đo một dòng: `Task | Lần | Kết quả | Lệnh | Ghi chú`. T
 | T2.5 | 2 | PASS (đăng nhập) | đổi code sang tên biến của sếp · `verify()` với host đúng → Gmail chấp nhận | Chưa gửi mail thật: chờ sếp sửa host trong .env (hook không cho AI sửa .env) |
 | T2.5 | 3 | PASS (gửi) | Đổi transporter sang `service: "gmail"` theo cấu hình của sếp · `verify()` OK · đăng ký bằng Gmail thật → 201, không in `[mail]` ra terminal | Cùng hướng lần 2 (Nodemailer + Gmail), chỉ bỏ host/port theo yêu cầu sếp. Chờ sếp xác nhận đã nhận mail |
 | Fix CSS | 1 | PASS | Sếp báo trang login trắng, không style. CSS trả về có preflight nhưng không có `.flex`, `min-h-full` → Tailwind không quét được JSX | Server Vite chạy từ folder phiên cũ; sau khi đổi thư mục, Tailwind 4 tự dò nguồn sai chỗ. Sửa: `@import 'tailwindcss' source('.')` ở ui + admin, bật lại server từ thư mục dự án. Kiểm: CSS có `.flex`, `bg-brand-50`; ảnh chụp login + admin stats đủ style |
+| Bổ sung | 1 | PASS | hook 8/8 · API typecheck + 44/44 test | Hook bắt cả PowerShell; thêm skill frontend-design, theme-factory; mẫu code cho skill backend; mail đổi sang Brevo; ghi chú MySQL là chủ động chọn; docs/deploy.md |

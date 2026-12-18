@@ -10,7 +10,7 @@ Quản lý công việc cá nhân theo kiểu Todoist: **Projects → Tasks → 
 
 ## Deploy
 
-Đợt này **chưa deploy** (đã thống nhất trong `docs/spec.md`). Toàn bộ chạy local theo hướng dẫn bên dưới.
+**Chưa deploy.** Việc còn lại: [docs/deploy.md](docs/deploy.md). Toàn bộ chạy local theo hướng dẫn bên dưới.
 
 ## Tài khoản test (sau khi chạy `npm run seed`)
 
@@ -22,12 +22,12 @@ Quản lý công việc cá nhân theo kiểu Todoist: **Projects → Tasks → 
 
 ## Chạy local nhanh
 
-Cần Node 20+ và MySQL 8 đang chạy ở cổng 3306.
+Cần Node 22.12 trở lên (hoặc 24) và MySQL 8 đang chạy ở cổng 3306.
 
 ```bash
 # 1. API
 cd project-api
-cp .env.example .env              # điền DB_USER, DB_PASS, JWT_ACCESS_SECRET (và MAIL_AUTH_USER, GOOGLE_API_PASSWORD nếu muốn gửi mail thật)
+cp .env.example .env              # điền DB_USER, DB_PASS, JWT_ACCESS_SECRET (và BREVO_API_KEY, BREVO_SENDER_EMAIL nếu muốn gửi mail thật)
 npm install                       # tự chạy prisma generate
 npx prisma migrate deploy         # tạo DB + bảng
 npm run seed                      # tạo 3 tài khoản test + dữ liệu mẫu
@@ -40,13 +40,13 @@ cd project-ui && cp .env.example .env && npm install && npm run dev      # http:
 cd project-admin && cp .env.example .env && npm install && npm run dev   # http://localhost:5174
 ```
 
-Chưa điền MAIL_AUTH_USER thì email xác thực và đặt lại mật khẩu **in link ra terminal của API**, bấm link đó là được.
+Chưa điền BREVO_API_KEY thì email xác thực và đặt lại mật khẩu **in link ra terminal của API**, bấm link đó là được.
 
 ## Ba quyết định kỹ thuật chính
 
 1. **Xoá task cha → cascade** (task con và cháu bị xoá theo). Lý do và cách làm: [project-api/README.md](project-api/README.md#xoá-task-cha-cascade-hay-set-null).
 2. **Múi giờ theo trình duyệt**: FE gửi header `X-Timezone`, BE tính "hôm nay" theo múi giờ đó.
-3. **MySQL thay vì PostgreSQL**: đề gợi ý PostgreSQL, nhóm dùng MySQL cho đồng bộ với môi trường các bài trước. Prisma che gần hết khác biệt; điểm khác đáng kể nằm ở phần collation khi tìm kiếm.
+3. **MySQL thay vì PostgreSQL (mình chủ động chọn)**: đề gợi ý PostgreSQL, mình chọn MySQL cho đồng bộ với môi trường các bài trước. Prisma che gần hết khác biệt; điểm khác đáng kể nằm ở phần collation khi tìm kiếm.
 
 ## Tài liệu
 
