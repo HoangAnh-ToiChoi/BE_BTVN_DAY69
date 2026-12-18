@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 
 import { bashDecision, conventionProblems, fileDecision, uncommittedSource } from '../lib/policy.mjs';
@@ -43,4 +44,19 @@ test('quét quy ước: số dòng, console.log, any', () => {
 test('stopGate chỉ để ý file mã nguồn', () => {
   const status = [' M project-api/src/app.ts', '?? docs/note.md', '?? project-ui/src/App.jsx', ' M README.md'];
   assert.deepEqual(uncommittedSource(status), ['project-api/src/app.ts', 'project-ui/src/App.jsx']);
+});
+
+test('chặn xóa đệ quy bằng cú pháp PowerShell', () => {
+  const at = { branch: 'feat/x' };
+  assert.equal(bashDecision('Remove-Item -Recurse -Force node_modules', at).action, 'deny');
+  assert.equal(bashDecision('ri .\\dist -Force -Recurse', at).action, 'deny');
+  assert.equal(bashDecision('rm -r -fo dist', at).action, 'deny');
+  assert.equal(bashDecision('Remove-Item .\\a.txt -Force', at), null);
+  assert.equal(bashDecision('Get-ChildItem -Recurse -Force', at), null);
+});
+
+test('settings bắt cả tool Bash lẫn PowerShell', () => {
+  const settings = JSON.parse(readFileSync(new URL('../../settings.json', import.meta.url), 'utf8'));
+  const matcher = settings.hooks.PreToolUse[0].matcher.split('|');
+  assert.ok(matcher.includes('Bash') && matcher.includes('PowerShell'));
 });

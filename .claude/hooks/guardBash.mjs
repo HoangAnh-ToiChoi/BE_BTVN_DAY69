@@ -1,4 +1,4 @@
-// PreToolUse (Bash): chặn force-push, rm -rf, migrate reset, commit thẳng lên dev/main.
+// PreToolUse (Bash, PowerShell): chặn force-push, rm -rf, migrate reset, commit thẳng lên dev/main.
 import { denyTool, git, readHookInput } from './lib/hookIo.mjs';
 import { bashDecision } from './lib/policy.mjs';
 

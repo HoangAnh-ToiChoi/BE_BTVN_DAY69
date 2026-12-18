@@ -15,9 +15,11 @@ export const env = {
   refreshTtlDays: Number(process.env.REFRESH_TTL_DAYS || 7),
   appUrl: process.env.APP_URL || 'http://localhost:5173',
   corsOrigins: (process.env.CORS_ORIGINS || 'http://localhost:5173').split(',').map((origin) => origin.trim()),
-  // Gmail qua Nodemailer theo cấu hình các bài trước: chỉ cần tài khoản + App Password
+  // Brevo: gửi mail giao dịch qua HTTPS API
   mail: {
-    user: process.env.MAIL_AUTH_USER || '',
-    pass: (process.env.GOOGLE_API_PASSWORD || '').replace(/\s/g, ''),
+    apiUrl: process.env.BREVO_API_URL || 'https://api.brevo.com/v3/smtp/email',
+    apiKey: process.env.BREVO_API_KEY || '',
+    senderEmail: process.env.BREVO_SENDER_EMAIL || '',
+    senderName: process.env.BREVO_SENDER_NAME || 'Day69',
   },
 };
