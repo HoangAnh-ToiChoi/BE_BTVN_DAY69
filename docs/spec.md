@@ -8,7 +8,7 @@ Tài liệu này là nguồn duy nhất cho phạm vi bài. Làm theo thứ tự
 
 | Chủ đề | Chốt | Ghi chú |
 |---|---|---|
-| Database | **MySQL 8, cổng 3306, chạy ở máy** | Đề gợi ý PostgreSQL. Sếp chọn MySQL như các bài trước, ghi lý do vào README. |
+| Database | **MySQL 8, cổng 3306, chạy ở máy** | Đề gợi ý PostgreSQL. **Chủ động** chọn MySQL như các bài trước, ghi lý do vào README. |
 | ORM | Prisma 7 + `@prisma/adapter-mariadb` | Giống `BE_BTVN_DAY68`. Dùng `prisma.config.ts` và biến `DB_HOST/DB_PORT/DB_NAME/DB_USER/DB_PASS`. |
 | Backend | Express 5 + TypeScript (chạy bằng `tsx`) | Validate bằng zod, test bằng vitest + supertest. |
 | Frontend (ui + admin) | React 18 + Vite + **JavaScript**, Tailwind 4, axios, react-router | Giống `FE_BTVN_DAY68`. |
@@ -16,7 +16,7 @@ Tài liệu này là nguồn duy nhất cho phạm vi bài. Làm theo thứ tự
 | Độ sâu sub-task | **3 tầng**: gốc → con → cháu | Tạo task con cho "cháu" thì bị lỗi `TASK_DEPTH_EXCEEDED`. |
 | Múi giờ | **Theo trình duyệt** | FE gửi header `X-Timezone` (vd `Asia/Ho_Chi_Minh`). Thiếu hoặc sai thì dùng `Asia/Ho_Chi_Minh`. |
 | Admin | Danh sách user, khoá/mở khoá, thống kê | Admin không xem task của user. |
-| Email | Gmail SMTP qua Nodemailer (App Password) | Biến `SMTP_*` giống SchoolarsGo. |
+| Email | Brevo HTTPS API | Đổi từ Gmail SMTP ngày 18/12/2026 để deploy không bị chặn cổng SMTP. Biến `BREVO_*`, người gửi "Day69". |
 | Deploy | **Không làm đợt này** | Đích của đợt này là chạy local hoàn chỉnh. |
 | Harness AI | `CLAUDE.md` + hook + skill trong `.claude/` | Dựa theo `SchoolarsGo-main`, thu gọn lại. |
 
@@ -205,7 +205,7 @@ Dùng `groupBy` và `_count` của Prisma, không đếm trong vòng lặp.
 
 | ID | Việc | Đầu ra | Cách đo |
 |---|---|---|---|
-| T1.1 | Khởi tạo `project-api`: TS strict, Express 5, Prisma 7 + adapter-mariadb, `.env.example` (DB_*, JWT_*, SMTP_*, APP_URL, ADMIN_URL), script `dev/build/typecheck/test/seed` | khung chạy được | `npm run typecheck` 0 lỗi; `GET /api/health` trả 200 `{ db: "up" }` khi MySQL bật |
+| T1.1 | Khởi tạo `project-api`: TS strict, Express 5, Prisma 7 + adapter-mariadb, `.env.example` (DB_*, JWT_*, MAIL_*, GOOGLE_API_PASSWORD, APP_URL), script `dev/build/typecheck/test/seed` | khung chạy được | `npm run typecheck` 0 lỗi; `GET /api/health` trả 200 `{ db: "up" }` khi MySQL bật |
 | T1.2 | Schema mục 4 + migration đầu | `prisma/schema.prisma`, `migrations/` | `npx prisma migrate dev` thành công; `SHOW CREATE TABLE Task` có `FOREIGN KEY (parentId) … ON DELETE CASCADE` |
 | T1.3 | Khung dùng chung: `AppError` + bảng mã lỗi, middleware response, error handler, `validate(zod)`, `auth`, `requireRole`, đọc `X-Timezone` | `src/middlewares`, `src/constants/errors.ts` | Test: thiếu token → 401; token user gọi route admin → 403; body sai → 400 kèm `VALIDATION_ERROR` |
 | T1.4 | Môi trường test: DB `todoist_test`, reset dữ liệu trước mỗi file test | `vitest.config.ts`, `tests/setup.ts` | `npm test` chạy được và cho kết quả giống nhau khi chạy 2 lần liên tiếp |
@@ -218,7 +218,7 @@ Dùng `groupBy` và `_count` của Prisma, không đếm trong vòng lặp.
 | T2.2 | Xác thực email + gửi lại mail | Token đúng → `isVerified=true`; dùng lại token → 400; token hết hạn → 400 |
 | T2.3 | Đăng nhập / refresh / đăng xuất / `me` | Sai mật khẩu → 401; chưa xác thực → 403 `EMAIL_NOT_VERIFIED`; bị khoá → 403 `ACCOUNT_LOCKED`; refresh sau khi đã logout → 401 |
 | T2.4 | Quên / đặt lại mật khẩu | Email lạ → vẫn 200 và không gửi mail; reset xong thì đăng nhập được bằng mật khẩu mới, refresh token cũ → 401 |
-| T2.5 | Gửi mail thật qua Gmail | Đăng ký bằng email thật của sếp, mail tới hộp thư trong 1 phút, bấm link mở đúng trang `project-ui/verifyEmail` |
+| T2.5 | Gửi mail thật qua Brevo | Đăng ký bằng email thật của sếp, mail tới hộp thư trong 1 phút, bấm link mở đúng trang `project-ui/verifyEmail` |
 
 ### Giai đoạn 3 — Project, Task, View, Search
 
@@ -227,7 +227,7 @@ Dùng `groupBy` và `_count` của Prisma, không đếm trong vòng lặp.
 | T3.1 | Project CRUD | Màu không đúng `#RRGGBB` → 400; user B sửa project của A → 404; xoá project → các task trong đó cũng mất |
 | T3.2 | Task CRUD + complete | priority ngoài 1–4 → 400; tạo task vào project của người khác → 404; complete thì `completedAt` có giá trị, bỏ complete thì `completedAt` về null |
 | T3.3 | Sub-task 3 tầng + cây + cascade | Tạo cháu → 201 `depth=3`; tạo con của cháu → 400 `TASK_DEPTH_EXCEEDED`; complete cha thì con vẫn `false` và ngược lại; xoá gốc thì cả 3 tầng mất (đếm DB = 0); `GET /projects/:id/tasks` trả cây lồng nhau đúng 3 cấp |
-| T3.4 | Today / Upcoming / Overdue theo múi giờ | Cố định "bây giờ" = `2026-12-04T17:30Z` (tức 00:30 ngày 05/12 giờ VN). Task có deadline 05/12 (chỉ ngày): xuất hiện ở Today khi `tz=Asia/Ho_Chi_Minh` và **không** xuất hiện khi `tz=UTC`. Task có deadline 04/12 lúc 23:00 giờ VN, chưa xong → nằm trong Overdue. Upcoming luôn trả 7 nhóm |
+| T3.4 | Today / Upcoming / Overdue theo múi giờ | Cố định "bây giờ" = `2026-12-04T17:30Z` (tức 00:30 ngày 05/12 giờ VN). Task có deadline 05/12 (chỉ ngày) nằm trong Today khi `tz=Asia/Ho_Chi_Minh` và chưa bị tính quá hạn. Task có deadline 04/12 lúc 23:00 giờ VN, chưa xong: với tz VN thì nằm trong Overdue, không nằm trong Today; với `tz=UTC` thì nằm trong Today (vì UTC vẫn là ngày 04/12). Upcoming luôn trả 7 nhóm |
 | T3.5 | Search | Gõ "đồ án" ra task "Làm ĐỒ ÁN"; không bao giờ ra task của user khác; `q` rỗng → 400 |
 
 ### Giai đoạn 4 — Admin API + seed
@@ -272,7 +272,7 @@ Dùng `groupBy` và `_count` của Prisma, không đếm trong vòng lặp.
 □ project-api: npm run typecheck · npm test đều xanh; số test ≥ 40
 □ project-ui, project-admin: npm run lint · npm run build 0 lỗi
 □ Tạo DB mới hoàn toàn: migrate + seed → đăng nhập được bằng 2 tài khoản test
-□ Luồng auth chạy với Gmail thật (đăng ký, xác thực, quên mật khẩu)
+□ Luồng auth chạy với mail thật (Brevo) (đăng ký, xác thực, quên mật khẩu)
 □ Sub-task 3 tầng, tick độc lập, xoá cha thì cascade (có test chứng minh)
 □ Today / Upcoming / Overdue đúng theo X-Timezone (có test lúc 00:30 giờ VN)
 □ User A không thấy và không sửa được dữ liệu của user B (có test)
