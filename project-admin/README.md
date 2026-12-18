@@ -2,7 +2,7 @@
 
 App quản trị cho Tasko. React 18 + Vite, Tailwind 4, React Query, axios, react-router.
 
-- **Deploy:** chưa deploy đợt này. Local: `http://localhost:5174`.
+- **Deploy:** https://admin-production-f586e125.up.railway.app
 - **Tài khoản test:** `admin@todo.local` / `Admin@123` (tạo bởi `npm run seed` ở project-api).
 
 ## Chạy

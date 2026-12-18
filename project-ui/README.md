@@ -2,7 +2,7 @@
 
 App quản lý công việc cho người dùng (Tasko). React 18 + Vite, Tailwind 4, React Query, axios, react-router, date-fns.
 
-- **Deploy:** chưa deploy đợt này. Local: `http://localhost:5173`.
+- **Deploy:** https://ui-production-01aa5d7a.up.railway.app
 - **Tài khoản test:** `user@todo.local` / `User@1234` (có sẵn 3 project, 16 task, sub-task 3 tầng sau khi API chạy `npm run seed`).
 
 ## Chạy

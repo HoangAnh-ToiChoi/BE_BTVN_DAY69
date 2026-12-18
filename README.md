@@ -10,7 +10,15 @@ Quản lý công việc cá nhân theo kiểu Todoist: **Projects → Tasks → 
 
 ## Deploy
 
-**Chưa deploy.** Việc còn lại: [docs/deploy.md](docs/deploy.md). Toàn bộ chạy local theo hướng dẫn bên dưới.
+Đã deploy trên Railway:
+
+| Phần | Link |
+|---|---|
+| App người dùng | https://ui-production-01aa5d7a.up.railway.app |
+| App quản trị | https://admin-production-f586e125.up.railway.app |
+| API (kiểm tra) | https://api-production-a0e7abee.up.railway.app/api/health |
+
+Tài khoản để chấm ở mục dưới. Cách deploy: [docs/deploy.md](docs/deploy.md).
 
 ## Tài khoản test (sau khi chạy `npm run seed`)
 

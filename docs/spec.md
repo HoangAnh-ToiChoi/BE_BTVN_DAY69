@@ -17,7 +17,7 @@ Tài liệu này là nguồn duy nhất cho phạm vi bài. Làm theo thứ tự
 | Múi giờ | **Theo trình duyệt** | FE gửi header `X-Timezone` (vd `Asia/Ho_Chi_Minh`). Thiếu hoặc sai thì dùng `Asia/Ho_Chi_Minh`. |
 | Admin | Danh sách user, khoá/mở khoá, thống kê | Admin không xem task của user. |
 | Email | Brevo HTTPS API | Đổi từ Gmail SMTP ngày 18/12/2026 để deploy không bị chặn cổng SMTP. Biến `BREVO_*`, người gửi "Day69". |
-| Deploy | **Không làm đợt này** | Đích của đợt này là chạy local hoàn chỉnh. |
+| Deploy | Railway (đổi ngày 18/12/2026) | MySQL, API, UI, admin. Xem `docs/deploy.md`. |
 | Harness AI | `CLAUDE.md` + hook + skill trong `.claude/` | Dựa theo `SchoolarsGo-main`, thu gọn lại. |
 
 ---

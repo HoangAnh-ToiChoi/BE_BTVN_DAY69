@@ -2,7 +2,7 @@
 
 REST API cho Tasko (clone Todoist): Express 5 + TypeScript (chạy bằng `tsx`), Prisma 7 + `@prisma/adapter-mariadb`, MySQL 8, zod, vitest + supertest.
 
-- **Deploy:** chưa deploy đợt này. Local: `http://localhost:3000/api`.
+- **Deploy:** `https://api-production-a0e7abee.up.railway.app/api` (kiểm tra: https://api-production-a0e7abee.up.railway.app/api/health). Local: `http://localhost:3000/api`.
 - **Tài khoản test** (sau `npm run seed`): admin `admin@todo.local` / `Admin@123` · user `user@todo.local` / `User@1234`.
 
 ## Chạy
